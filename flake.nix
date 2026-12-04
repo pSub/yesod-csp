@@ -2,7 +2,7 @@
   description = "yesod-csp";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -16,7 +16,7 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-        yesod-csp = pkgs.haskell.packages.ghc910.callCabal2nix "yesod-csp" ./. { };
+        yesod-csp = pkgs.haskell.packages.ghc912.callCabal2nix "yesod-csp" ./. { };
       in
       {
         packages.yesod-csp = yesod-csp;
