@@ -16,7 +16,10 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-        yesod-csp = pkgs.haskell.packages.ghc912.callCabal2nix "yesod-csp" ./. { };
+        # A committed cabal2nix expression, not callCabal2nix: that builds during evaluation, so
+        # flakes using yesod-csp couldn't be evaluated for another platform. Regenerate it with
+        # `cabal2nix . > yesod-csp.nix` when the dependencies in yesod-csp.cabal change.
+        yesod-csp = pkgs.haskellPackages.callPackage ./yesod-csp.nix { };
       in
       {
         packages.yesod-csp = yesod-csp;
